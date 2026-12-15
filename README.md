@@ -1,7 +1,5 @@
 # A Controlled Audit of patient-similarity-graph GNNs for Multi-Omics Classification
 
-## The project in plain words
-
 Doctors can measure thousands of things about a patient's cells (which genes are switched on, which chemical tags sit on the DNA,
 how much of each protein there is). Each kind of measurement is called an "omics" view. A computer can learn to tell sick patients
 from healthy ones, or one cancer type from another, using these numbers.
@@ -243,8 +241,6 @@ This is one implementation at default settings, so it is not evidence about what
 
 - [ ] Feature-importance stability for BRCA (so far ROSMAP only).
 - [ ] Two more BRCA seeds (3 and 4) for the graph variants, to match the 5 seeds used on ROSMAP.
-- [ ] A second cohort for a real distribution-shift test, if one with comparable features and a reproducible preprocessing pipeline is found.
-- [ ] The gene-graph GNN family (per-patient gene graphs on a PPI or pathway graph), which this repo does not cover.
 - [ ] Tune MoGCN (edge threshold, epochs) and the untuned baselines, so that the comparison is between tuned models.
 - [x] Direct paired test of random graph vs no graph.
 - [x] Validation-selected checkpoint for the graph variants.
