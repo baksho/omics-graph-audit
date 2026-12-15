@@ -239,6 +239,7 @@ This is one implementation at default settings, so it is not evidence about what
 
 ## Next steps
 
+- [ ] Extend this experiment in a follow-up: more seeds, more cohorts and further graph methods. The items below are the first planned steps.
 - [ ] Feature-importance stability for BRCA (so far ROSMAP only).
 - [ ] Two more BRCA seeds (3 and 4) for the graph variants, to match the 5 seeds used on ROSMAP.
 - [ ] Tune MoGCN (edge threshold, epochs) and the untuned baselines, so that the comparison is between tuned models.
