@@ -1,4 +1,4 @@
-# omics-graph-audit: does the graph earn its keep?
+# A Controlled Audit of patient-similarity-graph GNNs for Multi-Omics Classification
 
 ## The project in plain words
 
