@@ -3,4 +3,4 @@ __pycache__/
 data/
 .cache/
 *.tar.gz
-results/vs_*.json
+results/raw-validation-runs/vs_*
