@@ -44,6 +44,11 @@ def load_probs(results_dir, ds):
     if os.path.exists(bl):
         for m, per in json.load(open(bl)).items():
             out[m] = {int(s): np.array(o["prob"]) for s, o in per.items()}
+    # baselines tuned by CV on the training set (src/tune_baselines.py): rf_tuned, xgb_tuned, mlp_tuned
+    blt = os.path.join(results_dir, f"baselines_tuned_{ds_l}.json")
+    if os.path.exists(blt):
+        for m, per in json.load(open(blt)).items():
+            out[m] = {int(s): np.array(o["prob"]) for s, o in per.items()}
     # MoGCN (src/mogcn_compare.py): files mogcn_<ds>.json (default settings) and mogcn1000_<ds>.json (sensitivity)
     for f in sorted(glob.glob(os.path.join(results_dir, f"mogcn*_{ds_l}.json"))):
         for m, per in json.load(open(f)).items():

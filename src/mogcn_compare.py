@@ -75,7 +75,9 @@ def build_adj(views, threshold=0.005):
     return exist / deg[:, None], fused
 
 
-def run_seed(views, y_tr, y_te, adj, K, seed, max_epochs=150):
+def train_latent(views, seed):
+    """Seed, train upstream's MMAE on ALL patients (no labels) and return the 100-d latent matrix z (n_all, 100).
+    Split out of run_seed unchanged so that src/tune_mogcn.py can reuse it; the RNG stream is the same as before."""
     torch.manual_seed(seed); np.random.seed(seed)
     in_feas = [v.shape[1] for v in views]
     X = torch.tensor(np.concatenate(views, 1), dtype=torch.float)
@@ -95,6 +97,11 @@ def run_seed(views, y_tr, y_te, adj, K, seed, max_epochs=150):
             os.chdir(cwd)
     with torch.no_grad():
         z, *_ = ae.forward(X[:, :in_feas[0]], X[:, in_feas[0]:in_feas[0] + in_feas[1]], X[:, in_feas[0] + in_feas[1]:])
+    return z
+
+
+def run_seed(views, y_tr, y_te, adj, K, seed, max_epochs=150):
+    z = train_latent(views, seed)
     A = torch.tensor(adj, dtype=torch.float)
     n_tr = len(y_tr)
     lab = torch.tensor(np.concatenate([y_tr, y_te]), dtype=torch.long)
