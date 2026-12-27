@@ -38,11 +38,12 @@ def panel_letter(ax, letter, dx=-0.18, dy=1.02):
 NICE = {"mogonet_identity": "MOGONET, no graph", "mogonet_random": "MOGONET, random graph",
         "mogonet_crossview": "MOGONET, cross-view graph", "mogonet_k2": "MOGONET, k = 2", "mogonet_k5": "MOGONET, k = 5",
         "mogonet_k10": "MOGONET, k = 10", "mogonet_k20": "MOGONET, k = 20",
-        "mogcn": "MoGCN, default", "mogcn_1000ep": "MoGCN, 1000-epoch cap",
+        "mogcn": "MoGCN, default", "mogcn_1000ep": "MoGCN, 1000-epoch cap", "mogcn_tuned": "MoGCN, tuned",
         "lr_concat": "LR, all views", "lr_concat_bal": "LR, all views, balanced",
         "lr_view1": "LR, view 1 only", "lr_view2": "LR, view 2 only", "lr_view3": "LR, view 3 only",
         "lr_latefusion": "LR, late fusion", "rf_concat": "Random forest", "rf_concat_bal": "Random forest, balanced",
-        "xgb_concat": "XGBoost", "mlp_concat": "MLP"}
+        "xgb_concat": "XGBoost", "mlp_concat": "MLP",
+        "rf_tuned": "Random forest, tuned", "xgb_tuned": "XGBoost, tuned", "mlp_tuned": "MLP, tuned"}
 
 
 def _parse(path, key):
@@ -59,9 +60,9 @@ def fig_forest():
     data = {"ROSMAP": _parse(f"{ROOT}/results/step3_rosmap_table.txt", "f1"),
             "BRCA": _parse(f"{ROOT}/results/step3_brca_table.txt", "f1m")}
     sty = lambda k: (BLUE, "o") if k.startswith("mogonet") else (BLUE, "D") if k.startswith("mogcn") else (GREEN, "s")
-    fig, axes = plt.subplots(1, 2, figsize=(6.2, 4.9))
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 6.2))
     xl = {"ROSMAP": "Difference in F1 vs MOGONET", "BRCA": "Difference in macro-F1 vs MOGONET"}
-    tt = {"ROSMAP": "ROSMAP: no clear winner", "BRCA": "BRCA: only non-graph models win"}
+    tt = {"ROSMAP": "ROSMAP: no clear winner", "BRCA": "BRCA: some non-graph models win"}
     for ax, ds, L in zip(axes, ["ROSMAP", "BRCA"], "ab"):
         rows = [k for k in NICE if k in data[ds]]
         n = len(rows)
