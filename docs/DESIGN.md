@@ -44,7 +44,8 @@ Test sets are small. Features are pre-selected. Only ROSMAP and BRCA ship with t
 
 ## Final status
 
-Done: reproduction, graph variants (last-epoch and validation-selected protocols), non-graph baselines, paired tests, calibration,
-ROSMAP feature stability, MoGCN comparison (default settings plus one labelled epoch-cap sensitivity run). Not done: distribution shift
-(no second cohort with matching features and reproducible preprocessing was reachable), BRCA stability, BRCA seeds 3-4, gene-graph GNNs.
+Done: reproduction, graph variants (last-epoch and validation-selected protocols, 5 seeds on both datasets), non-graph baselines
+(untuned and CV-tuned), paired tests, calibration, feature stability on ROSMAP and BRCA, MoGCN comparison (default settings, epoch-cap
+sensitivity run, CV-tuned). Not done: distribution shift (no second cohort with matching features and reproducible preprocessing was
+reachable), tuning MOGONET itself, further cohorts and graph methods, gene-graph GNNs (separate project).
 See the README, section "Next steps".
