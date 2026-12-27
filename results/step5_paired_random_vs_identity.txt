@@ -4,6 +4,6 @@ mogonet_original - mogonet_identity (seeds [0, 1, 2, 3, 4])  f1: -0.003 [-0.064,
 mogonet_random - mogonet_original (seeds [0, 1, 2, 3, 4])  f1: -0.064 [-0.116,-0.012]  nll: +0.337 [+0.113,+0.553]  auc: -0.048 [-0.088,-0.010]
 
 BRCA
-mogonet_random - mogonet_identity (seeds [0, 1, 2])  f1m: -0.003 [-0.057,+0.054]  nll: -0.563 [-0.979,-0.191]  acc: +0.013 [-0.027,+0.054]
-mogonet_original - mogonet_identity (seeds [0, 1, 2])  f1m: +0.033 [-0.023,+0.087]  nll: -0.956 [-1.337,-0.612]  acc: +0.037 [+0.003,+0.072]
-mogonet_random - mogonet_original (seeds [0, 1, 2])  f1m: -0.036 [-0.095,+0.028]  nll: +0.393 [+0.166,+0.630]  acc: -0.024 [-0.060,+0.014]
+mogonet_random - mogonet_identity (seeds [0, 1, 2, 3, 4])  f1m: -0.016 [-0.064,+0.035]  nll: -0.527 [-0.927,-0.178]  acc: +0.007 [-0.029,+0.044]
+mogonet_original - mogonet_identity (seeds [0, 1, 2, 3, 4])  f1m: +0.047 [-0.006,+0.097]  nll: -0.978 [-1.364,-0.641]  acc: +0.047 [+0.014,+0.081]
+mogonet_random - mogonet_original (seeds [0, 1, 2, 3, 4])  f1m: -0.063 [-0.118,-0.003]  nll: +0.451 [+0.249,+0.653]  acc: -0.040 [-0.072,-0.006]
