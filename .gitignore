@@ -4,3 +4,4 @@ data/
 .cache/
 *.tar.gz
 results/raw-validation-runs/vs_*
+results/vs_*.json
