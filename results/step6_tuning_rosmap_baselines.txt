@@ -1,0 +1,48 @@
+ROSMAP: 5-fold CV inside the training set (245 patients); primary = F1, NLL breaks near-ties (within 0.005)
+
+rf_tuned  (8 configurations, 37s)
+  * {"max_depth": 8, "max_features": 0.1, "min_samples_leaf": 1}  cv 0.698  nll 0.584
+    {"max_depth": null, "max_features": 0.1, "min_samples_leaf": 1}  cv 0.696  nll 0.584
+    {"max_depth": null, "max_features": "sqrt", "min_samples_leaf": 1}  cv 0.681  nll 0.593
+    {"max_depth": 8, "max_features": "sqrt", "min_samples_leaf": 1}  cv 0.675  nll 0.594
+    {"max_depth": null, "max_features": 0.1, "min_samples_leaf": 3}  cv 0.670  nll 0.584
+    {"max_depth": 8, "max_features": 0.1, "min_samples_leaf": 3}  cv 0.667  nll 0.584
+    {"max_depth": null, "max_features": "sqrt", "min_samples_leaf": 3}  cv 0.666  nll 0.589
+    {"max_depth": 8, "max_features": "sqrt", "min_samples_leaf": 3}  cv 0.666  nll 0.590
+  chosen: {"max_depth": 8, "max_features": 0.1, "min_samples_leaf": 1}  (cv 0.698, nll 0.584)
+
+xgb_tuned  (12 configurations, 60s)
+  * {"max_depth": 4, "learning_rate": 0.1, "colsample_bytree": 0.3}  cv 0.733  nll 0.630
+    {"max_depth": 3, "learning_rate": 0.1, "colsample_bytree": 0.3}  cv 0.728  nll 0.660
+    {"max_depth": 4, "learning_rate": 0.1, "colsample_bytree": 1.0}  cv 0.726  nll 0.668
+    {"max_depth": 4, "learning_rate": 0.05, "colsample_bytree": 1.0}  cv 0.724  nll 0.651
+    {"max_depth": 4, "learning_rate": 0.05, "colsample_bytree": 0.3}  cv 0.718  nll 0.617
+    {"max_depth": 2, "learning_rate": 0.1, "colsample_bytree": 1.0}  cv 0.713  nll 0.677
+    {"max_depth": 3, "learning_rate": 0.1, "colsample_bytree": 1.0}  cv 0.712  nll 0.664
+    {"max_depth": 3, "learning_rate": 0.05, "colsample_bytree": 1.0}  cv 0.706  nll 0.638
+    {"max_depth": 2, "learning_rate": 0.1, "colsample_bytree": 0.3}  cv 0.703  nll 0.691
+    {"max_depth": 2, "learning_rate": 0.05, "colsample_bytree": 0.3}  cv 0.700  nll 0.624
+    {"max_depth": 3, "learning_rate": 0.05, "colsample_bytree": 0.3}  cv 0.699  nll 0.627
+    {"max_depth": 2, "learning_rate": 0.05, "colsample_bytree": 1.0}  cv 0.683  nll 0.636
+  chosen: {"max_depth": 4, "learning_rate": 0.1, "colsample_bytree": 0.3}  (cv 0.733, nll 0.630)
+
+mlp_tuned  (18 configurations, 645s)
+  * {"hidden": [100], "alpha": 0.01, "early_stopping": false}  cv 0.778  nll 0.505
+    {"hidden": [100], "alpha": 0.001, "early_stopping": false}  cv 0.774  nll 0.505
+    {"hidden": [512, 128], "alpha": 0.1, "early_stopping": false}  cv 0.772  nll 0.540
+    {"hidden": [100], "alpha": 0.1, "early_stopping": false}  cv 0.769  nll 0.504
+    {"hidden": [200, 100], "alpha": 0.001, "early_stopping": false}  cv 0.766  nll 0.545
+    {"hidden": [512, 128], "alpha": 0.001, "early_stopping": false}  cv 0.703  nll 0.621
+    {"hidden": [200, 100], "alpha": 0.1, "early_stopping": false}  cv 0.697  nll 0.793
+    {"hidden": [200, 100], "alpha": 0.001, "early_stopping": true}  cv 0.672  nll 0.781
+    {"hidden": [200, 100], "alpha": 0.01, "early_stopping": false}  cv 0.659  nll 0.762
+    {"hidden": [512, 128], "alpha": 0.01, "early_stopping": false}  cv 0.657  nll 0.785
+    {"hidden": [200, 100], "alpha": 0.01, "early_stopping": true}  cv 0.656  nll 0.742
+    {"hidden": [512, 128], "alpha": 0.01, "early_stopping": true}  cv 0.656  nll 0.763
+    {"hidden": [200, 100], "alpha": 0.1, "early_stopping": true}  cv 0.655  nll 0.748
+    {"hidden": [512, 128], "alpha": 0.001, "early_stopping": true}  cv 0.625  nll 0.679
+    {"hidden": [512, 128], "alpha": 0.1, "early_stopping": true}  cv 0.616  nll 0.746
+    {"hidden": [100], "alpha": 0.001, "early_stopping": true}  cv 0.520  nll 0.703
+    {"hidden": [100], "alpha": 0.01, "early_stopping": true}  cv 0.338  nll 0.737
+    {"hidden": [100], "alpha": 0.1, "early_stopping": true}  cv 0.338  nll 0.737
+  chosen: {"hidden": [100], "alpha": 0.01, "early_stopping": false}  (cv 0.778, nll 0.505)

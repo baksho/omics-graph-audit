@@ -1,0 +1,1 @@
+{"rf_tuned": {"max_depth": 8, "max_features": 0.1, "min_samples_leaf": 3}, "xgb_tuned": {"max_depth": 4, "learning_rate": 0.05, "colsample_bytree": 0.3}, "mlp_tuned": {"hidden": [100], "alpha": 0.01, "early_stopping": false}}
