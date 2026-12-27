@@ -1,0 +1,12 @@
+BRCA valsplit original seed 0 last-epoch test {'acc': 0.745, 'f1w': 0.722, 'f1m': 0.656} 490s
+BRCA valsplit original seed 1 last-epoch test {'acc': 0.787, 'f1w': 0.76, 'f1m': 0.702} 526s
+BRCA valsplit original seed 2 last-epoch test {'acc': 0.783, 'f1w': 0.76, 'f1m': 0.709} 500s
+BRCA valsplit identity seed 0 last-epoch test {'acc': 0.738, 'f1w': 0.717, 'f1m': 0.658} 322s
+BRCA valsplit identity seed 1 last-epoch test {'acc': 0.745, 'f1w': 0.733, 'f1m': 0.648} 349s
+BRCA valsplit identity seed 2 last-epoch test {'acc': 0.76, 'f1w': 0.75, 'f1m': 0.684} 346s
+BRCA valsplit random seed 0 last-epoch test {'acc': 0.73, 'f1w': 0.701, 'f1m': 0.624} 329s
+BRCA valsplit random seed 1 last-epoch test {'acc': 0.711, 'f1w': 0.685, 'f1m': 0.625} 319s
+BRCA valsplit random seed 2 last-epoch test {'acc': 0.757, 'f1w': 0.707, 'f1m': 0.642} 314s
+BRCA valsplit k2 seed 0 last-epoch test {'acc': 0.722, 'f1w': 0.707, 'f1m': 0.631} 302s
+BRCA valsplit k2 seed 1 last-epoch test {'acc': 0.749, 'f1w': 0.736, 'f1m': 0.662} 306s
+BRCA valsplit k2 seed 2 last-epoch test {'acc': 0.745, 'f1w': 0.73, 'f1m': 0.655} 299s
