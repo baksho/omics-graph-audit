@@ -1,7 +1,7 @@
 """Draw the three README figures (serif fonts, centred titles) from the saved results.
 
 Usage:  python scripts/make_figures.py [path/to/mogonet_upstream]     (default data/mogonet_upstream)
-Reads results/step3_*_table.txt and the saved test probabilities; writes docs/figures/fig_*.png (400 dpi).
+Reads results/step3_main_results_*.txt and the saved test probabilities; writes results/figures/fig_*.png (400 dpi).
 """
 import os
 import re
@@ -57,8 +57,8 @@ def _parse(path, key):
 
 def fig_forest():
     style()
-    data = {"ROSMAP": _parse(f"{ROOT}/results/step3_rosmap_table.txt", "f1"),
-            "BRCA": _parse(f"{ROOT}/results/step3_brca_table.txt", "f1m")}
+    data = {"ROSMAP": _parse(f"{ROOT}/results/step3_main_results_rosmap.txt", "f1"),
+            "BRCA": _parse(f"{ROOT}/results/step3_main_results_brca.txt", "f1m")}
     sty = lambda k: (BLUE, "o") if k.startswith("mogonet") else (BLUE, "D") if k.startswith("mogcn") else (GREEN, "s")
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 6.2))
     xl = {"ROSMAP": "Difference in F1 vs MOGONET", "BRCA": "Difference in macro-F1 vs MOGONET"}
@@ -170,7 +170,7 @@ def fig_architecture():
 
 if __name__ == "__main__":
     up = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "data", "mogonet_upstream")
-    out = os.path.join(ROOT, "docs", "figures")
+    out = os.path.join(ROOT, "results", "figures")
     os.makedirs(out, exist_ok=True)
     for name, fig in [("fig_forest", fig_forest()), ("fig_reliability", fig_reliability(up)), ("fig_architecture", fig_architecture())]:
         fig.savefig(os.path.join(out, name + ".png"))

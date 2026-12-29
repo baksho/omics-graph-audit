@@ -1,5 +1,5 @@
 """Step 4b driver: train 5 subsample replicates of MOGONET (original and no-graph), compute zero-out
-importances, compute LR / RF / ANOVA reference importances, write results/step4_stability_<ds>_*.npz.
+importances, compute LR / RF / ANOVA reference importances, write results/step4_feature_stability_<ds>_*.npz.
 Usage: python scripts/run_stability.py <upstream_dir> [ROSMAP|BRCA]   (ROSMAP: about 10 minutes on 2 CPU cores)
 Environment: STAB_REPS (default 5) limits the number of replicates (used to time one replicate before a full run;
 a limited run writes to results/new/ so that it cannot overwrite a full one). The MOGONET part is saved after every
@@ -23,7 +23,7 @@ import stability as st  # noqa: E402
 upstream = sys.argv[1]
 name = sys.argv[2] if len(sys.argv) > 2 else "ROSMAP"
 REPS = int(os.environ.get("STAB_REPS", "5"))
-OUT = os.path.join(ROOT, "results" if REPS == 5 else os.path.join("results", "new"), f"step4_stability_{name.lower()}")
+OUT = os.path.join(ROOT, "results" if REPS == 5 else os.path.join("results", "new"), f"step4_feature_stability_{name.lower()}")
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 torch.set_num_threads(2)
 D = rm.load(os.path.join(upstream, name))

@@ -1,6 +1,6 @@
-"""Summarise feature-importance stability from results/step4_stability_<ds>_{mogonet,refs}.npz (written by
+"""Summarise feature-importance stability from results/step4_feature_stability_<ds>_{mogonet,refs}.npz (written by
 scripts/run_stability.py): top-k Jaccard, Spearman, core sets, and the chance level for the Jaccard.
-Usage: python scripts/analyze_stability.py ROSMAP|BRCA     -> results/step4_stability_<ds>.txt
+Usage: python scripts/analyze_stability.py ROSMAP|BRCA     -> results/step4_feature_stability_<ds>.txt
 (For ROSMAP this reproduces the table that was originally computed ad hoc: the numbers are unchanged.)"""
 import os
 import sys
@@ -13,8 +13,8 @@ import stability as st  # noqa: E402
 
 ds = sys.argv[1]
 R, KS, MIN_REPS = 5, (10, 30, 60), 3
-mo = np.load(os.path.join(ROOT, "results", f"step4_stability_{ds.lower()}_mogonet.npz"))
-rf = np.load(os.path.join(ROOT, "results", f"step4_stability_{ds.lower()}_refs.npz"))
+mo = np.load(os.path.join(ROOT, "results", f"step4_feature_stability_{ds.lower()}_mogonet.npz"))
+rf = np.load(os.path.join(ROOT, "results", f"step4_feature_stability_{ds.lower()}_refs.npz"))
 P = int(mo["dims"].sum())
 rows = {}
 for variant in ("original", "identity"):
@@ -38,6 +38,6 @@ names = list(rows)
 for a in names:
     lines.append("  " + " ".join(f"{len(cores[a] & cores[b]) / max(1, len(cores[a] | cores[b])):.2f}" for b in names))
 out = "\n".join(lines) + "\n"
-dest = os.environ.get("STAB_OUT", os.path.join(ROOT, "results", f"step4_stability_{ds.lower()}.txt"))
+dest = os.environ.get("STAB_OUT", os.path.join(ROOT, "results", f"step4_feature_stability_{ds.lower()}.txt"))
 open(dest, "w").write(out)
 print(out)

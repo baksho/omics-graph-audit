@@ -1,0 +1,22 @@
+top-10: chance Jaccard = 0.002
+top-30: chance Jaccard = 0.006
+top-60: chance Jaccard = 0.012
+
+method                       J@10   J@30   J@60   spearman  core30(>=3/5) #union30
+mogonet_original (dF1)       0.083  0.072  0.069  0.115     0.042          119
+mogonet_original (dNLL)      0.087  0.127  0.141  0.416     0.127          102
+mogonet_identity (dF1)       0.016  0.034  0.062  0.025     0.000          132
+mogonet_identity (dNLL)      0.083  0.088  0.107  0.084     0.069          116
+lr_abs_coef                  0.306  0.393  0.399  0.822     0.393          61
+rf_gini                      0.352  0.435  0.423  0.571     0.419          62
+anova_f                      0.745  0.577  0.768  0.964     0.596          47
+
+core-set sizes: mogonet_original (dF1)=5, mogonet_original (dNLL)=13, mogonet_identity (dF1)=0, mogonet_identity (dNLL)=8, lr_abs_coef=24, rf_gini=26, anova_f=28
+Jaccard between core sets (rows/cols in order above):
+  1.00 0.12 0.00 0.08 0.00 0.00 0.00
+  0.12 1.00 0.00 0.00 0.03 0.03 0.00
+  0.00 0.00 0.00 0.00 0.00 0.00 0.00
+  0.08 0.00 0.00 1.00 0.00 0.00 0.00
+  0.00 0.03 0.00 0.00 1.00 0.04 0.04
+  0.00 0.03 0.00 0.00 0.04 1.00 0.20
+  0.00 0.00 0.00 0.00 0.04 0.20 1.00

@@ -2,7 +2,7 @@
 
 Usage: python scripts/run_valsplit_analysis.py [path/to/mogonet_upstream]
 Reads results/vs_<ds>_<variant>.json (written by src/diag_mogonet.py in 'valsplit' mode), writes
-results/step5_valsplit_<ds>.txt. Checks that the metrics recomputed from the stored test probabilities equal the
+results/step5_validation_selected_checkpoint_<ds>.txt. Checks that the metrics recomputed from the stored test probabilities equal the
 per-epoch metrics logged during training (accuracy at the selected and at the last epoch).
 """
 import json
@@ -63,5 +63,5 @@ for ds in ["ROSMAP", "BRCA"]:
             lines.append(f"  {a} - {b}: " + "  ".join(out))
         lines.append("")
     txt = "\n".join(lines)
-    open(f"{RES}/step5_valsplit_{ds.lower()}.txt", "w").write(txt + "\n")
+    open(f"{RES}/step5_validation_selected_checkpoint_{ds.lower()}.txt", "w").write(txt + "\n")
     print(txt)

@@ -1,0 +1,38 @@
+BRCA: seeds [0, 1, 2, 3, 4]; metric recomputation matched the training log for 35 runs
+primary metric = f1m; 'sel' = validation-selected checkpoint, 'last' = last epoch on the same 80% of train
+
+original   last acc=0.764  f1m=0.675 [0.621,0.723] sd0.033  nll=0.775
+original   sel  acc=0.817  f1m=0.759 [0.701,0.806] sd0.027  nll=0.561  epochs [560, 200, 1530, 1580, 330]
+identity   last acc=0.734  f1m=0.645 [0.585,0.695] sd0.028  nll=1.819
+identity   sel  acc=0.757  f1m=0.671 [0.606,0.725] sd0.038  nll=1.451  epochs [140, 1200, 2440, 1120, 2010]
+random     last acc=0.743  f1m=0.645 [0.596,0.686] sd0.024  nll=1.325
+random     sel  acc=0.770  f1m=0.684 [0.635,0.723] sd0.047  nll=0.968  epochs [480, 920, 2110, 1240, 530]
+crossview  last acc=0.779  f1m=0.694 [0.637,0.739] sd0.034  nll=0.913
+crossview  sel  acc=0.805  f1m=0.743 [0.682,0.792] sd0.018  nll=0.923  epochs [1850, 760, 2290, 1610, 2180]
+k2         last acc=0.730  f1m=0.643 [0.579,0.695] sd0.020  nll=1.469
+k2         sel  acc=0.771  f1m=0.694 [0.633,0.747] sd0.027  nll=1.161  epochs [700, 510, 2110, 2040, 1800]
+k5         last acc=0.750  f1m=0.664 [0.606,0.713] sd0.038  nll=1.072
+k5         sel  acc=0.803  f1m=0.740 [0.685,0.785] sd0.031  nll=0.771  epochs [520, 1380, 2460, 1630, 540]
+k20        last acc=0.747  f1m=0.662 [0.606,0.711] sd0.026  nll=0.870
+k20        sel  acc=0.771  f1m=0.694 [0.635,0.744] sd0.046  nll=0.672  epochs [370, 1530, 300, 510, 2470]
+
+paired differences (sel), f1m and NLL, 95% patient-bootstrap CI:
+  identity - original: f1m -0.088 [-0.133,-0.046]  nll +0.889 [+0.611,+1.212]
+  random - original: f1m -0.074 [-0.114,-0.035]  nll +0.406 [+0.237,+0.614]
+  crossview - original: f1m -0.016 [-0.048,+0.013]  nll +0.362 [+0.193,+0.556]
+  k2 - original: f1m -0.065 [-0.105,-0.027]  nll +0.600 [+0.383,+0.827]
+  k5 - original: f1m -0.019 [-0.047,+0.007]  nll +0.210 [+0.131,+0.289]
+  k20 - original: f1m -0.065 [-0.096,-0.036]  nll +0.110 [+0.029,+0.191]
+  random - identity: f1m +0.014 [-0.031,+0.060]  nll -0.483 [-0.821,-0.152]
+  original - identity: f1m +0.088 [+0.046,+0.133]  nll -0.889 [-1.212,-0.611]
+
+paired differences (last), f1m and NLL, 95% patient-bootstrap CI:
+  identity - original: f1m -0.030 [-0.070,+0.009]  nll +1.044 [+0.724,+1.413]
+  random - original: f1m -0.031 [-0.074,+0.010]  nll +0.550 [+0.298,+0.854]
+  crossview - original: f1m +0.018 [-0.023,+0.056]  nll +0.138 [-0.023,+0.315]
+  k2 - original: f1m -0.033 [-0.075,+0.008]  nll +0.694 [+0.410,+1.016]
+  k5 - original: f1m -0.012 [-0.039,+0.016]  nll +0.297 [+0.151,+0.471]
+  k20 - original: f1m -0.013 [-0.046,+0.022]  nll +0.095 [-0.034,+0.228]
+  random - identity: f1m -0.001 [-0.046,+0.047]  nll -0.494 [-0.893,-0.096]
+  original - identity: f1m +0.030 [-0.009,+0.070]  nll -1.044 [-1.413,-0.724]
+

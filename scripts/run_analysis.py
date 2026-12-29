@@ -3,9 +3,9 @@
 Usage: python scripts/run_analysis.py [path/to/mogonet_upstream]
 Environment: RESULTS_DIR (inputs, default results/), ANALYSIS_OUT (outputs, default RESULTS_DIR).
 Writes:
-  step3_<ds>_table.txt            accuracy / primary metric / AUC or weighted F1 with patient-bootstrap CIs, paired difference vs MOGONET
+  step3_main_results_<ds>.txt          accuracy / primary metric / AUC or weighted F1 with patient-bootstrap CIs, paired difference vs MOGONET
   step4_calibration_<ds>.txt      NLL, Brier, ECE with CIs
-  step5_paired_random_vs_identity.txt   direct paired tests between the graph controls
+  step5_random_vs_no_graph_paired_tests.txt   direct paired tests between the graph controls
 Everything uses the same bootstrap seed (0) and B=2000 as the library functions in src/.
 """
 import os
@@ -26,9 +26,9 @@ os.makedirs(OUT, exist_ok=True)
 paired_txt = []
 for ds in ["ROSMAP", "BRCA"]:
     y = np.loadtxt(f"{up}/{ds}/labels_te.csv", delimiter=",").astype(int)
-    open(f"{OUT}/step3_{ds.lower()}_table.txt", "w").write(a3.fmt(a3.table(RES, ds, y), ds) + "\n")
+    open(f"{OUT}/step3_main_results_{ds.lower()}.txt", "w").write(a3.fmt(a3.table(RES, ds, y), ds) + "\n")
     open(f"{OUT}/step4_calibration_{ds.lower()}.txt", "w").write(cal.fmt(cal.table(RES, ds, y)) + "\n")
     pairs = [("mogonet_random", "mogonet_identity"), ("mogonet_original", "mogonet_identity"), ("mogonet_random", "mogonet_original")]
     paired_txt.append(ds + "\n" + pr.fmt(pr.paired(RES, ds, y, pairs)))
     print(ds, "done", flush=True)
-open(f"{OUT}/step5_paired_random_vs_identity.txt", "w").write("\n\n".join(paired_txt))
+open(f"{OUT}/step5_random_vs_no_graph_paired_tests.txt", "w").write("\n\n".join(paired_txt))
