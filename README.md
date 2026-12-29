@@ -223,8 +223,22 @@ calibrated; the legend gives mean NLL.*
 
 ## Next Steps
 
-- [x] Extend this experiment in a follow-up: more seeds, more cohorts and further graph methods. Covered by the three items below for seeds
-  (BRCA now 5 seeds) and tuning; **more cohorts and further graph methods remain out of scope for this repository** (no second cohort with matching features is available; the gene-graph work lives in a separate project).
+Open items, in the order I consider most important:
+
+- [ ] **Split-variation analysis.** Every result here uses the one train/test split that ships with MOGONET's repository (seeds vary only the
+  initialisation), so the reported differences carry no split-to-split variance. Repeat the main comparison over many stratified splits,
+  with preprocessing and feature selection done inside each training fold. This needs the raw cohort data, because the shipped matrices
+  are already preprocessed; whether that preprocessing used the shipped training labels is not documented here and has to be checked
+  before new splits are drawn from them.
+- [ ] **Other cancer cohorts with matching omics (TCGA).** Run the same graph-swap audit (real graph vs random graph vs no graph, with
+  calibration and feature stability) on further TCGA cohorts, to test whether the BRCA pattern (real graph helps calibration and beats a
+  random graph) and the ROSMAP pattern (graph adds nothing) hold beyond two datasets. Cohorts should have a classification task hard enough
+  that models do not all tie.
+- [ ] **Other patient-graph multi-omics GNNs (SUPREME, MOGLAM and similar).** Compare them under the same protocol. Methods that learn their
+  graph (as MOGLAM does) need the graph-swap ablation adapted per method, so this comes after the data pipeline above exists.
+
+Done:
+
 - [x] Feature-importance stability for BRCA.
 - [x] Two more BRCA seeds (3 and 4) for the graph variants, to match the 5 seeds used on ROSMAP.
 - [x] Tune MoGCN (edge threshold, epochs, hidden size, weight decay) and the untuned baselines (RF, XGBoost, MLP; logistic regression already CV-tunes its strength). MOGONET itself was not tuned.
