@@ -223,13 +223,13 @@ calibrated; the legend gives mean NLL.*
 
 ## Next Steps
 
-Open items, in the order I consider most important:
+Open items, in order of importantance:
 
 - [ ] **Split-variation analysis.** Every result here uses the one train/test split that ships with MOGONET's repository (seeds vary only the
   initialisation), so the reported differences carry no split-to-split variance. Repeat the main comparison over many stratified splits,
   with preprocessing and feature selection done inside each training fold. This needs the raw cohort data, because the shipped matrices
-  are already preprocessed; whether that preprocessing used the shipped training labels is not documented here and has to be checked
-  before new splits are drawn from them.
+  are already preprocessed; whether that preprocessing used the shipped training labels is not documented and has to be checked before
+  new splits are drawn from them.
 - [ ] **Other cancer cohorts with matching omics (TCGA).** Run the same graph-swap audit (real graph vs random graph vs no graph, with
   calibration and feature stability) on further TCGA cohorts, to test whether the BRCA pattern (real graph helps calibration and beats a
   random graph) and the ROSMAP pattern (graph adds nothing) hold beyond two datasets. Cohorts should have a classification task hard enough
