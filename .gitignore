@@ -5,3 +5,7 @@ data/
 *.tar.gz
 results/raw-validation-runs/vs_*
 results/vs_*.json
+
+# Local-only publication notes (not for GitHub)
+Publication.docx
+~$*.docx
