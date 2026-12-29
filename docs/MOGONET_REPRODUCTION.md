@@ -1,6 +1,8 @@
-# Step 2 notes: reproducing MOGONET on its shipped data
+# Reproducing MOGONET on its shipped data
 
-Protocol: upstream code (commit 32d9066, one NumPy-compat patch in `utils.py`), upstream hyper-parameters from
+This is step 2 of the [study pipeline](DESIGN.md#2-study-pipeline): before changing anything, check that the published MOGONET results can be rebuilt.
+
+Protocol: upstream MOGONET code (pinned version in [`third_party/mogonet/UPSTREAM.md`](../third_party/mogonet/UPSTREAM.md), with one NumPy-compatibility patch in `utils.py`), upstream hyper-parameters from
 `main_mogonet.py`, the shipped single train/test split, seeds 0-4, metrics at the LAST epoch (2500). Upstream has
 no validation split and no model selection, so the last epoch is what it evaluates.
 
@@ -12,7 +14,7 @@ no validation split and no model selection, so the last epoch is what it evaluat
 **ROSMAP reproduces. BRCA does not, at last epoch:** accuracy is about 0.03 and macro-F1 about 0.06 below the paper.
 BRCA is kept in the study as a finding, not dropped.
 
-## Diagnosis (done before building on it)
+## Diagnosis of the BRCA gap
 
 - The shipped split is fine: the author-shipped models reach the paper's numbers on it (train accuracy about 0.86,
   so they are not overfit).
@@ -27,7 +29,7 @@ BRCA is kept in the study as a finding, not dropped.
 - Continuing training from an author checkpoint dropped test accuracy 0.833 -> 0.768 after one step, then 0.787-0.814.
   A fresh Adam state is a possible confound, so this is weak evidence.
 
-## Decision (fixed before step 3)
+## Decision for the rest of the study
 
 - Primary protocol: last epoch, full shipped train set.
 - Secondary: validation-selected checkpoint (80/20 split).
